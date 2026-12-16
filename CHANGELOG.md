@@ -4,12 +4,17 @@
 
 | Component | Version |
 |-----------|---------|
-| Inspection app | **v0.1.4** |
+| Inspection app | **v0.1.5** |
 | Checklist admin | **v0.3.8** |
 | API / package | **v0.1.3** |
 
 ### Inspection app
 
+- **`?look=mobile`** - the base mobile look (title bar, scan field, footer buttons, windows) for when the app is opened from
+  the WM Demo Shell's mobile menu. It lives in `css/look-mobile.css` and `js/look-mobile.js`, which load only with that
+  parameter; the saved theme is neither used nor changed. Without the parameter the app is the same as before.
+- **`python run_local.py`** - the app on http://localhost:3000 in one command (pages + API), signed in with the Work
+  folder's token helper.
 - **DBG Health theme** — navy `#131454` / cream palette taken from
   dbghealth.com.au, with the DBG Health logo (`public/dbg_logo.png`). Also
   available in the checklist admin's theme picker.

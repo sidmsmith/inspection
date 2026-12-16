@@ -1,0 +1,106 @@
+/* look=mobile: the base mobile look, for when the app is opened from the WM Demo Shell's mobile menu.
+   index.html loads this file and js/look-mobile.js only with ?look=mobile, so the normal app and its themes never see them.
+   Sizes: wm_demo_shell/app/mobile/mobile.css (measured on the real screens). */
+@font-face { font-family: soundwave; src: url(look-mobile/soundwave.ttf); }
+@font-face { font-family: "Source Sans Pro"; src: url(look-mobile/SourceSansPro-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Source Sans Pro"; src: url(look-mobile/SourceSansPro-Bold.ttf); font-weight: 700; }
+
+html.look-mobile {
+  --bg-dark: #eaebef; --card-bg: #eaebef; --input-bg: #fff; --border: rgba(0,0,0,.13); --text: #21252c; --text-secondary: #6f747d; --text-muted: #6f747d;
+  --red-bg: #fff5f5; --red-text: #ec4c4c; --blue-select: #488aff; --success: #4f93e4; --success-hover: #4384d3; --primary: #4f93e4; --primary-hover: #4384d3;
+  --table-header-bg: #082660; --table-header-text: #fff; --input-border: #9b9b9b; --input-focus-bg: #fff; --input-focus-border: #488aff; --input-focus-shadow: rgba(72,138,255,.25);
+  --lift: 0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12);
+  --edge: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px 0 rgba(0,0,0,.14), 0 1px 10px 0 rgba(0,0,0,.12);
+}
+.look-mobile body, .look-mobile body.inspection-layout-active { min-height: 100vh; padding: 40px 0 66.7px; font: 400 18px/1.27 "Source Sans Pro", sans-serif; }
+.look-mobile ::-webkit-scrollbar { width: 4px; } .look-mobile ::-webkit-scrollbar-thumb { background: #888; }
+.look-mobile button { font-family: inherit; } #lmBar button, #lmFoot button, #lmOver button, #lmGo { outline: 0; }
+
+/* title bar and footer (added by look-mobile.js; outside the card, so not in the form picture) */
+#lmBar { position: fixed; inset: 0 0 auto; z-index: 1001; height: 40px; background: #082660; color: #fff; box-shadow: var(--edge); }
+#lmBar h1 { margin: 0; color: #fff; font-size: 25.36px; font-weight: 500; line-height: 40px; letter-spacing: .317px; text-align: center; }
+#lmBar button { position: absolute; left: 6px; top: 0; width: 36.5px; height: 40px; padding: 0; border: 0; background: none; color: #fff; font: 19.36px/40px soundwave; }
+#lmBar i { position: absolute; right: 14.8px; top: 10.5px; width: 18.9px; height: 18.9px; background: url(look-mobile/chat.svg) center / contain no-repeat; }
+#lmFoot { position: fixed; inset: auto 0 0; z-index: 1001; display: flex; align-items: center; gap: 9.6px; height: 66.7px; padding: 0 65px 0 49.3px; background: #c1c6d3; box-shadow: var(--edge); }
+#lmFoot .back { position: absolute; left: 6px; top: 12px; width: 36px; height: 40px; padding: 0; border: 0; background: none; color: #21252c; font: 19.36px/40px soundwave; }
+#lmFoot .btn, #lmFoot .camera-btn { position: static; flex: 1 1 0; width: auto !important; height: 46.7px; padding: 0 8px; border: 0; border-radius: 5.28px; background: #4f93e4; color: #fff; font-size: 22px; font-weight: 500; line-height: 18.72px; text-transform: uppercase; }
+#lmFoot .btn:disabled { background: #4f93e4; opacity: .5; }
+#lmFoot .camera-btn.visible { display: block; }
+body:not(.inspection-layout-active) #lmFoot #checkinBtn { display: none; }
+#lmFoot .camera-btn i { display: none; } #lmFoot .camera-btn::before { content: "Photos"; }
+#lmFoot .camera-btn .photo-count { position: static; min-width: 0; height: auto; padding: 0; background: none; color: #fff; font-size: 22px; font-weight: 500; line-height: 18.72px; }
+#lmFoot .camera-btn.has-photos .photo-count { display: inline; } #lmFoot .photo-count::before { content: " ("; } #lmFoot .photo-count::after { content: ")"; }
+
+/* the card becomes the page */
+.look-mobile .main-card, .look-mobile body.inspection-layout-active #inspectionCaptureCard.inspection-capture-active { display: block; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+.look-mobile .theme-selector-btn, .look-mobile .theme-logo, .look-mobile .form-actions, .look-mobile #findBtn { display: none !important; }
+.look-mobile .app-title { display: none; }
+.look-mobile .checklist-criteria-hint { margin: 0; padding: 4px 21px; font-size: 16px; text-align: left !important; }
+.look-mobile .status-bar { display: none; }
+/* the picture of the form attached to the record: with the title and the inspection time */
+.look-mobile .main-card:has(.capture-timer-only) .app-title { display: block; margin: 0 !important; background: #082660; color: #fff; font-size: 25.36px; font-weight: 500; line-height: 40px; }
+.look-mobile .status-bar.capture-timer-only { display: flex; margin: 0; padding: 6px 21px; } .look-mobile .status-bar.capture-timer-only .inspection-timer { font-size: 16px; font-weight: 400; }
+/* that picture is drawn without the fonts above: no icon font, and labels must not wrap in the wider fallback font */
+.look-mobile .main-card:has(.capture-timer-only) .checklist-object-id::after { content: "\2713"; top: 26px; font: 700 22px/24px "Segoe UI", sans-serif; }
+.look-mobile .main-card:has(.capture-timer-only) :is(#signatureSectionLabel, #damagePadLabel) { white-space: nowrap; }
+.look-mobile .main-card:has(.capture-timer-only) .signature-pad-placeholder { display: none; }
+
+/* scan field */
+.look-mobile #orgSection, .look-mobile #mainUI > .mb-3 { margin: 0 !important; height: 87px; padding: 0 0 0 21px; background: #cad1db; }
+.look-mobile #mainUI:has(.checklist-object-id) > .mb-3 { display: none; }
+.look-mobile .form-label { display: block; height: 42px; margin: 0; padding-top: 3px; color: #9b9b9b; font-size: 20.88px; font-weight: 400; line-height: 31px; }
+.look-mobile #orgSection small { display: none; }
+.look-mobile .criteria-input-row { gap: 10px; align-items: center; }
+.look-mobile #org, .look-mobile #criteria { flex: none; width: 260.8px; height: 40px; padding: 1px 2px 1px 8px; border: 1px solid #9b9b9b; border-radius: 5.76px; background: #8fbef5; color: #000; font-size: 18px; box-shadow: none; }
+.look-mobile #criteria.lm-bad { border: 2px solid #ec4c4c; background: #ec4c4c; }
+.look-mobile #criteria::placeholder, .look-mobile #org::placeholder { color: #757575; }
+#lmGo { width: 41.6px; height: 40px; padding: 0; border: 0; border-radius: 4px; background: #488aff; color: #fff; font-size: 19px; font-weight: 500; letter-spacing: 1.14px; box-shadow: var(--lift); }
+.look-mobile .criteria-scan-btn { width: 40px; min-width: 0; height: 40px; padding: 0; border: 0; color: #21252c; background: none; font-size: 22px; }
+
+/* the form: one row per question, as the rows of a transaction */
+.look-mobile #apptForm { margin: 0; }
+.look-mobile .form-scroll-region { max-height: none !important; overflow: visible !important; padding: 0 !important; }
+.look-mobile .checklist-form-section { margin: 0; }
+.look-mobile .checklist-form-grid, .look-mobile .appt-form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.look-mobile .form-group, .look-mobile .signature-section, .look-mobile .photos-section-host, .look-mobile .damage-pad-section { margin: 0; padding: 6px 21px 12px; border: 0; border-bottom: 1px solid var(--border); }
+.look-mobile .form-group > label, .look-mobile .signature-section label, .look-mobile .damage-pad-section label, .look-mobile .photos-section-label { display: block; margin: 0 0 4px !important; color: #6f747d !important; font-size: 18px !important; font-weight: 400 !important; line-height: 26px; }
+.look-mobile .required-asterisk { color: #ec4c4c; }
+.look-mobile .checklist-object-id { position: relative; padding: 0 16px 0 21px; height: 76px; }
+.look-mobile .checklist-object-id > label { height: 37px; margin: 0 !important; color: #9b9b9b !important; font-size: 20.88px !important; line-height: 37px; }
+.look-mobile .checklist-object-id .form-control[readonly] { height: 38px; padding: 0; border: 0; background: none; color: #21252c; font-size: 22px; opacity: 1; box-shadow: none; }
+.look-mobile .checklist-object-id::after { content: "z"; position: absolute; right: 28px; top: 29px; color: #0ca97a; font: 16px/17px soundwave; }
+.look-mobile .form-group .form-control, .look-mobile .form-select { min-height: 40px; padding: 4px 8px; border-radius: 5.76px; font-size: 18px; }
+.look-mobile .form-select { padding-right: 36px; }
+.look-mobile .form-control:disabled, .look-mobile .form-select:disabled { background-color: #dfe1e7; }
+.look-mobile .checklist-segmented .segment-btn, .look-mobile .checklist-traffic-light .tl-btn { min-height: 40px; border-radius: 5.28px; font-size: 18px; }
+.look-mobile .checklist-segmented .segment-btn.selected, .look-mobile .checklist-chips .chip-btn.selected { font-weight: 500; }
+.look-mobile .checklist-chips .chip-btn, .look-mobile .gauge-opt-btn { font-size: 17px !important; border-radius: 5.28px !important; color: #21252c; }
+.look-mobile .gauge-opt-btn.selected { color: #fff !important; }
+.look-mobile .checklist-slider-ends, .look-mobile .checklist-field-desc, .look-mobile small, .look-mobile .location-lock-hint { font-size: 16px; }
+.look-mobile .gauge-arc { --success: #28a745; }
+.look-mobile .checklist-slider-value { font-size: 18px; }
+.look-mobile .signature-pad-wrapper, .look-mobile .damage-pad-wrapper { border: 1px solid #9b9b9b; border-radius: 5.76px; }
+.look-mobile .btn-sm.btn-secondary { border: 0; border-radius: 4px; background: #6f7887; font-size: 16px; }
+.look-mobile .damage-pad-stock-toggle .segment-btn { height: 31px; font-size: 16px; }
+
+/* Bootstrap windows as base windows */
+.look-mobile .modal-content { border: 0; border-radius: 4px; background: #fff; color: #363636; overflow: hidden; }
+.look-mobile .modal-header { position: relative; justify-content: center; height: 36.9px; padding: 0; border: 0; background: linear-gradient(#454c57, #3b3f47); }
+.look-mobile .modal-title { color: #fff !important; font-size: 22px; font-weight: 500; } .look-mobile .modal-header .btn-close { position: absolute; right: 12px; margin: 0; padding: 4px; font-size: 14px; }
+.look-mobile .modal-body { font-size: 20px; line-height: 24px; overflow-wrap: anywhere; }
+.look-mobile .modal-footer { justify-content: center; border: 0; padding: 0 0 8px; }
+.look-mobile .modal .btn { min-width: 80px; height: 40px; padding: 0 12px; border: 0; border-radius: 2px; background: #4f93e4; color: #fff; font-size: 20px; line-height: 40px; font-weight: 500; text-transform: uppercase; } .look-mobile .modal .btn-secondary, .look-mobile .modal .btn-outline-secondary { background: #184780; }
+.look-mobile .inspection-busy-content { flex-direction: row; gap: 22px; padding: 24px; border: 0; border-radius: 2px; background: #f2f2f2; }
+.look-mobile .inspection-busy-spinner { flex: none; width: 28.3px; height: 28.3px; border-width: 2px; } .look-mobile .inspection-busy-message { font-size: 16px; text-align: left; }
+
+#lmOver:empty { display: none; } #lmOver { position: fixed; inset: 0; z-index: 4000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.7); }
+#lmOver.light { display: block; background: rgba(0,0,0,.08); }
+#lmOver .wait { display: flex; align-items: center; gap: 22px; height: 80px; padding: 24px; border-radius: 2px; background: #f2f2f2; color: #262626; font-size: 14px; box-shadow: 0 16px 20px rgba(0,0,0,.4); }
+#lmOver .wait i { width: 28.3px; height: 28.3px; border: 2px solid transparent; border-bottom-color: #488aff; border-radius: 50%; animation: lmTurn .75s linear infinite; } @keyframes lmTurn { to { transform: rotate(360deg); } }
+#lmOver .box { width: 280px; border-radius: 4px; background: #fff; overflow: hidden; box-shadow: 0 11px 15px -7px rgba(0,0,0,.2), 0 24px 38px 3px rgba(0,0,0,.14); }
+#lmOver .box h2 { margin: 0; color: #fff; font-size: 22px; line-height: 36.9px; font-weight: 500; text-align: center; background: linear-gradient(#454c57, #3b3f47); }
+#lmOver .box p { margin: 0; padding: 26.72px 14.72px 26.72px 30.72px; color: #363636; font-size: 20px; line-height: 22px; }
+#lmOver .box div { display: flex; justify-content: center; gap: 32px; padding-bottom: 8px; }
+#lmOver .box button { min-width: 80px; height: 40px; padding: 0; border: 0; border-radius: 2px; background: #4f93e4; color: #fff; font-size: 20px; font-weight: 500; text-transform: uppercase; } #lmOver .box .no { background: #184780; }
+#lmOver .tip { position: absolute; width: 230px; padding: 10px; border-radius: 10px; background: #eaebef; color: #21252c; font-size: 22px; text-align: center; }
+#lmOver .tip::before { content: ""; position: absolute; left: 105px; top: -10px; border: 10px solid transparent; border-top: 0; border-bottom-color: #ec4c4c; }

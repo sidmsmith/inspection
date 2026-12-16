@@ -18,6 +18,8 @@ version numbers — bump whichever component actually changed:
 
 ## Local development
 
+- `python run_local.py` - the easy way: pages and API on http://localhost:3000, signed in by itself
+  (`../.claude/mawm/mawm_token.py`). Or the two servers below, with a token in `.token`.
 - `node server.js` — Express, serves the root/`public/`/`config/`/
   `css/`/`js/`/`samples/` directories and proxies `/api/*` to the
   Flask backend (port 3000 by default, via `PORT` env var)
