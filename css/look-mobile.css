@@ -55,7 +55,7 @@ body:not(.inspection-layout-active) #lmFoot #checkinBtn { display: none; }
 .look-mobile #criteria.lm-bad { border: 2px solid #ec4c4c; background: #ec4c4c; }
 .look-mobile #criteria::placeholder, .look-mobile #org::placeholder { color: #757575; }
 #lmGo { width: 41.6px; height: 40px; padding: 0; border: 0; border-radius: 4px; background: #488aff; color: #fff; font-size: 19px; font-weight: 500; letter-spacing: 1.14px; box-shadow: var(--lift); }
-.look-mobile .criteria-scan-btn { width: 40px; min-width: 0; height: 40px; padding: 0; border: 0; color: #21252c; background: none; font-size: 22px; }
+.look-mobile .criteria-scan-btn { display: none; }
 
 /* the form: one row per question, as the rows of a transaction */
 .look-mobile #apptForm { margin: 0; }
